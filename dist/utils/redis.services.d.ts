@@ -1,0 +1,9 @@
+export declare const userPrefix: (userId: string) => string;
+export declare const confirmEmailKey: (userId: string) => string;
+export declare const resendOtpKey: (userId: string) => string;
+export declare const attemptsKey: (userId: string) => string;
+export declare const attemptsBlockKey: (userId: string) => string;
+export declare const attemptsBlockCountKey: (userId: string) => string;
+export declare const userSessionJwtIdPrefixKey: (userId: string) => string;
+export declare const userSessionJwtIdKey: (userId: string, jwtid: string) => string;
+//# sourceMappingURL=redis.services.d.ts.map

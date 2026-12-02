@@ -1,0 +1,46 @@
+import express, { type NextFunction, type Request, type Response } from 'express';
+import { PORT } from './config/config.js';
+import { DBConnction } from './DB/models/mongo.connection.js';
+import { redisClient } from './DB/models/redis.connection.js'; // ← add this
+import userRouter, { routes as userRoutes } from './modules/user/user.controller.js';
+import type { IError } from './utils/error.handle.js';
+
+const app = express();
+
+app.use(express.json())
+
+app.use(userRoutes.base, userRouter);
+
+app.get('/', (req, res) => {
+  res.status(200).json({
+    msg: "social media app"
+  });
+});
+
+app.use(userRoutes.base, userRouter);
+
+app.use((err: IError,req: Request, res: Response, next: NextFunction) => {
+  res.status(err.statusCode).json({
+    statusCode:err.statusCode
+  })
+})
+
+async function startServer() {
+  try {
+    // Connect MongoDB
+    await DBConnction();
+
+    // Connect Redis
+    await redisClient.connect();
+    console.log("Redis connected successfully");
+
+    // Start the server
+    app.listen(PORT, () => {
+      console.log(`server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error);
+  }
+}
+
+startServer();
