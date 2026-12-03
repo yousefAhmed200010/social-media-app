@@ -29,12 +29,12 @@ export class UserService {
       ],
     });
 
-    if (isExist) {
-      // Prefer a more specific exception than NotFoundException
-      throw new BadRequestException(
-        `${isExist.email === data.email ? "email" : "username"} already exists`
-      );7777
-    }
+  if (isExist) {
+  // Prefer a more specific exception than NotFoundException
+  throw new BadRequestException(
+    `${isExist.email === data.email ? "email" : "username"} already exists`
+  );
+}
 
     const user = await userModel.create({
       fullname: data.fullName,

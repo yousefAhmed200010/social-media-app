@@ -20,3 +20,9 @@ export class BadRequestException extends AppError {
         super(msg, 404)
     }
 }
+
+export class UnAuthorizedException extends AppError {
+    constructor(msg: string = "UnAuthorized") {
+        super(msg, 401)
+    }
+}

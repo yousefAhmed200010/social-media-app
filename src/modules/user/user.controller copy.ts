@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response, Router } from "express";
+import { Router } from "express";
 import { successRes } from "../../utils/success.res.js";
 import { UserService } from "./user.services.js";
 
@@ -17,12 +17,9 @@ router.get("/", (req, res) => {
 
 const userService = new UserService();
 
-router.post(
-    routes.signup,
-    successRes(async (req: Request, res: Response, next: NextFunction) => {
-        const { body } = req;
-        const {data} = await userService.signupService(body);
-        return { data };
-    })
-);
+router.post(routes.signup, successRes(async (req, res) => {
+  const { body } = req;
+  const { data } = await userService.signupService(body);
+  return { data };
+}));
 export default router;

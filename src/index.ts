@@ -1,8 +1,8 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { PORT } from './config/config.js';
 import { DBConnction } from './DB/models/mongo.connection.js';
-import { redisClient } from './DB/models/redis.connection.js'; // ← add this
-import userRouter, { routes as userRoutes } from './modules/user/user.controller.js';
+import { redisClient } from './DB/redis.connection.js';
+import userRouter, { routes as userRoutes } from './modules/user/user.controller copy.js';
 import type { IError } from './utils/error.handle.js';
 
 const app = express();
