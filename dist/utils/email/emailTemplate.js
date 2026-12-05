@@ -1,4 +1,7 @@
-export const emailTemplate = ({ otp, subject }) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.emailTemplate = void 0;
+const emailTemplate = ({ otp, subject }) => {
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,4 +62,5 @@ export const emailTemplate = ({ otp, subject }) => {
 </body>
 </html>`;
 };
+exports.emailTemplate = emailTemplate;
 //# sourceMappingURL=emailTemplate.js.map

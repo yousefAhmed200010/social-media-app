@@ -20,5 +20,12 @@ export const signupSchema = {
         name:z.number().optional()
     })
 }
+export const loginSchema = {
+    body: z.strictObject({
+        password: z.string(),
+        identifier:z.string()
+    })
+}
+export type loginData = z.infer<typeof loginSchema.body>
 export type signupData = z.infer<typeof signupSchema.body>
-export type signupParams = z.infer<typeof signupSchema.params> 
+export type signupParams = z.infer<typeof signupSchema.params>

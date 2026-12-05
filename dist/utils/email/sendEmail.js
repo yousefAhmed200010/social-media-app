@@ -1,10 +1,16 @@
-import nodemailer from "nodemailer";
-import { PASS, USER } from "../../config/config.js";
-export const sendEmail = async ({ to, subject, html }) => {
-    const transporter = nodemailer.createTransport({
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.sendEmail = void 0;
+const nodemailer_1 = __importDefault(require("nodemailer"));
+const config_js_1 = require("../../config/config.js");
+const sendEmail = async ({ to, subject, html }) => {
+    const transporter = nodemailer_1.default.createTransport({
         auth: {
-            user: USER,
-            pass: PASS
+            user: config_js_1.USER,
+            pass: config_js_1.PASS
         },
         service: "gmail"
     });
@@ -16,4 +22,5 @@ export const sendEmail = async ({ to, subject, html }) => {
     });
     console.log(info.accepted);
 };
+exports.sendEmail = sendEmail;
 //# sourceMappingURL=sendEmail.js.map

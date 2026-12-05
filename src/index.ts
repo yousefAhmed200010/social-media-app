@@ -19,11 +19,15 @@ app.get('/', (req, res) => {
 
 app.use(userRoutes.base, userRouter);
 
-app.use((err: IError,req: Request, res: Response, next: NextFunction) => {
-  res.status(err.statusCode).json({
-    statusCode:err.statusCode
-  })
-})
+app.use((err: IError, req: Request, res: Response, next: NextFunction) => {
+  const statusCode = err.statusCode || 500;
+
+  res.status(statusCode).json({
+    success: false,
+    statusCode,
+    message: err.message || "Internal Server Error",
+  });
+});
 
 async function startServer() {
   try {

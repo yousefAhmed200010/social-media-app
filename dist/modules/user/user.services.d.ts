@@ -1,15 +1,24 @@
-import type { signupData } from "./user.validation.js";
-export declare const signup: (data: signupData) => Promise<{
-    data: {
-        user: import("mongoose").Document<unknown, {}, import("./user.types.js").IUser, {
-            id: string;
-        }, import("mongoose").DefaultSchemaOptions> & Omit<import("./user.types.js").IUser & {
-            _id: import("mongoose").Types.ObjectId;
-        } & {
-            __v: number;
-        }, "id"> & import("mongoose").HydratedDocumentOverrides<{
-            id: string;
-        }>;
-    };
-}>;
+import type { loginData, signupData } from "./user.validation.js";
+export declare class UserService {
+    name: string;
+    private userRepo;
+    constructor();
+    signupService(data: signupData): Promise<{
+        data: {
+            user: import("mongoose").Document<unknown, {}, import("./user.types.js").IUser, {}, import("mongoose").DefaultSchemaOptions> & import("./user.types.js").IUser & {
+                _id: import("mongoose").Types.ObjectId;
+            } & {
+                __v: number;
+            } & {
+                id: string;
+            };
+        };
+    }>;
+    loginService({ identifier, password }: loginData): Promise<{
+        data: {
+            accessToken: string;
+            refreshToken: string;
+        };
+    }>;
+}
 //# sourceMappingURL=user.services.d.ts.map

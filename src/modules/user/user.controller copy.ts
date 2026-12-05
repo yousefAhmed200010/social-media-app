@@ -6,7 +6,8 @@ const router = Router();
 
 export const routes = {
     base: "/users",
-    signup: "/signup"
+    signup: "/signup",
+    login:"/login"
 };
 
 router.get("/", (req, res) => {
@@ -14,6 +15,26 @@ router.get("/", (req, res) => {
         msg: "user module"
     });
 });
+
+
+router.post(routes.login, successRes(
+    async (req, res) => {
+        const { identifier, password } = req.body
+         const { data } = await userService.loginService({identifier,password});
+
+        return {
+            data,
+            
+        }
+    }
+))
+
+
+
+
+
+
+
 
 const userService = new UserService();
 
