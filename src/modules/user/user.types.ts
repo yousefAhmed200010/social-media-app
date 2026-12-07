@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 export enum GenderEnum {
     male,
     female
@@ -11,7 +12,11 @@ export enum RoleEnum {
     admin
 }
 
+  
+
 export interface IUser {
+    _id: Types.ObjectId;
+  id?: string; // Mongoose virtual
     firstName: string;
     lastName: string;
     email: string;

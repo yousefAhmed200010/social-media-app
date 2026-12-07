@@ -18,7 +18,6 @@ app.get('/', (req, res) => {
 });
 
 app.use(userRoutes.base, userRouter);
-
 app.use((err: IError, req: Request, res: Response, next: NextFunction) => {
   const statusCode = err.statusCode || 500;
 

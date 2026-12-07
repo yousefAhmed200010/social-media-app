@@ -15,8 +15,6 @@ import type { loginData, signupData } from "./user.validation.js";
 
 
 
-
-
 export class UserService {
   public name: string = "ahmed";
  private userRepo = new UserRepo();
@@ -41,14 +39,14 @@ export class UserService {
 }
 
     const user = await userModel.create({
-      fullname: data.fullName,
-      email: data.email,
-      password: await createHash(data.password),
-      gender: data.gender,
-      phone: data.phone,
-      bio: data.bio,
-      age: data.age,
-      userName: data.userName,
+  fullName: data.fullName,
+  email: data.email,
+  password: await createHash(data.password),
+  gender: data.gender,
+  phone: data.phone,
+  bio: data.bio,
+  age: data.age,
+  userName: data.userName,
     });
 
     const otp = random();
@@ -63,7 +61,7 @@ export class UserService {
       }),
     });
 
-    const redisKey = confirmEmailKey(user.id);
+    const redisKey = confirmEmailKey(user._id);
 
     await redisClient.set(redisKey, await createHash(otp), {
       expiration: {
@@ -72,14 +70,14 @@ export class UserService {
       },
     });
 
-    await redisClient.set(resendOtpKey(user.id), 0, {
+    await redisClient.set(resendOtpKey(user._id), 0, {
       expiration: {
         type: "EX",
         value: 60, // 1 minute
       },
     });
 
-    await redisClient.incr(attemptsKey(user.id));
+    await redisClient.incr(attemptsKey(user._id));
 
     return {
       data: {

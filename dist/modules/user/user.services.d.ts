@@ -5,9 +5,9 @@ export declare class UserService {
     constructor();
     signupService(data: signupData): Promise<{
         data: {
-            user: import("mongoose").Document<unknown, {}, import("./user.types.js").IUser, {}, import("mongoose").DefaultSchemaOptions> & import("./user.types.js").IUser & {
+            user: import("mongoose").Document<unknown, {}, import("./user.types.js").IUser, {}, import("mongoose").DefaultSchemaOptions> & import("./user.types.js").IUser & Required<{
                 _id: import("mongoose").Types.ObjectId;
-            } & {
+            }> & {
                 __v: number;
             } & {
                 id: string;

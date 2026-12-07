@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 export declare enum GenderEnum {
     male = 0,
     female = 1
@@ -11,6 +12,8 @@ export declare enum RoleEnum {
     admin = 1
 }
 export interface IUser {
+    _id: Types.ObjectId;
+    id?: string;
     firstName: string;
     lastName: string;
     email: string;
