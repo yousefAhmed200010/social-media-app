@@ -61,7 +61,7 @@ export class UserService {
       }),
     });
 
-    const redisKey = confirmEmailKey(user._id);
+    const redisKey = confirmEmailKey(user.id);
 
     await redisClient.set(redisKey, await createHash(otp), {
       expiration: {
@@ -70,14 +70,14 @@ export class UserService {
       },
     });
 
-    await redisClient.set(resendOtpKey(user._id), 0, {
+    await redisClient.set(resendOtpKey(user.id), 0, {
       expiration: {
         type: "EX",
         value: 60, // 1 minute
       },
     });
 
-    await redisClient.incr(attemptsKey(user._id));
+    await redisClient.incr(attemptsKey(user.id));
 
     return {
       data: {
