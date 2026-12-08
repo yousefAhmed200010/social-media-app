@@ -1,4 +1,4 @@
-import { model, Schema, type HydratedSingleSubdocument } from "mongoose";
+import { HydratedDocument, model, Schema } from "mongoose";
 
 import { GenderEnum, ProviderEnum, RoleEnum, type IUser } from "../modules/user/user.types.js";
 
@@ -177,7 +177,7 @@ return this.firstName + " " + this.lastName
 
 },
 
-set(this:HydratedSingleSubdocument<IUser>, value:String){
+set(this:HydratedDocument<IUser>, value:String){
 
 const [firstName,lastName] = value.split(" ")
 
