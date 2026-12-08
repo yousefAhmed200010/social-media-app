@@ -39,7 +39,7 @@ export class UserService {
 }
 
     const user = await userModel.create({
-  fullName: data.fullName,
+   fullname: data.fullName,
   email: data.email,
   password: await createHash(data.password),
   gender: data.gender,
