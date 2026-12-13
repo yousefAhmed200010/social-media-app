@@ -1,4 +1,4 @@
-import { Types } from "mongoose";
+import { HydratedDocument, Types } from "mongoose";
 export enum GenderEnum {
     male,
     female
@@ -30,6 +30,8 @@ export interface IUser {
     userName?: string;
     confirmedAt: Date;
     blockedAt: Date;
+    deleteAt: Date;
     profileImage?: string;
     fullname: string;
 }
+export type HUser = HydratedDocument<IUser>

@@ -2,8 +2,9 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { PORT } from './config/config.js';
 import { DBConnction } from './DB/models/mongo.connection.js';
 import { redisClient } from './DB/redis.connection.js';
+import { userModel } from './DB/user.model.js';
 import userRouter, { routes as userRoutes } from './modules/user/user.controller copy.js';
-import type { IError } from './utils/error.handle.js';
+import { type IError } from './utils/error.handle.js';
 
 const app = express();
 
@@ -16,6 +17,31 @@ app.get('/', (req, res) => {
     msg: "social media app"
   });
 });
+app.get("/hooks", async (req, res) => {
+  // const user = new userModel({
+  //   fullname: "yousef ahmed",
+  //   email: "youefah@gmail.com",
+  //   password: "yousef@123",
+  //   userName: "asdwadas",
+  //   phone:"01553512492"
+  // const user = await userModel.findById("")
+  // if (!user) {
+  //   throw new NotFoundException()
+    
+  // }
+  // console.log({ user })
+  // await user.save()
+  const users = await userModel.aggregate([{
+    $match: {
+      email: {
+        $exists:true
+      
+    }
+  }
+}])
+  res.json({mag:"Done"})
+  })
+
 
 app.use(userRoutes.base, userRouter);
 app.use((err: IError, req: Request, res: Response, next: NextFunction) => {

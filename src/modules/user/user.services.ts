@@ -104,7 +104,7 @@ export class UserService {
      }
     const isPasswordMatch = await compareHash(password, user.password )
     if (!isPasswordMatch) {
-        throw new BadRequestException("use your provider")
+        throw new BadRequestException("use your  provider")
     }
    
 

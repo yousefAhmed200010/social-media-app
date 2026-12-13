@@ -18,18 +18,18 @@ import { NextFunction, Request, Response, } from "express";
 //     });
 //   };
 // };
-interface HandlerRet {
-  data?: object;
+interface HandlerRet <T=object >{
+  data?: T;
   status?: number;
   msg?: string;
 }
 
-export const successRes = (
+export const successRes =<T=object> (
   handler: (
     req: Request,
     res: Response,          // ← was Request (wrong)
     next?: NextFunction
-  ) => Promise<HandlerRet> | HandlerRet
+  ) => Promise<HandlerRet<T>> | HandlerRet<T>      
 ) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {

@@ -1,13 +1,17 @@
 import { Router } from "express";
+import { auth } from "../../middlewares/auth.middleware.js";
+import { IRequest } from "../../utils/errorhanding/types.js";
 import { successRes } from "../../utils/success.res.js";
 import { UserService } from "./user.services.js";
+import { HUser } from "./user.types.js";
 
 const router = Router();
 
 export const routes = {
     base: "/users",
     signup: "/signup",
-    login:"/login"
+    login: "/login",
+    profile:"/me"
 };
 
 router.get("/", (req, res) => {
@@ -43,4 +47,13 @@ router.post(routes.signup, successRes(async (req, res) => {
   const { data } = await userService.signupService(body);
   return { data };
 }));
+
+router.get(routes.profile, auth, successRes<HUser|undefined>(async (req, res) => {
+    const { user, jti } = req as IRequest
+    return {
+        data:  user as HUser
+        
+    }
+}))
+
 export default router;

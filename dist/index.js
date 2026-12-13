@@ -40,6 +40,7 @@ const express_1 = __importDefault(require("express"));
 const config_js_1 = require("./config/config.js");
 const mongo_connection_js_1 = require("./DB/models/mongo.connection.js");
 const redis_connection_js_1 = require("./DB/redis.connection.js");
+const user_model_js_1 = require("./DB/user.model.js");
 const user_controller_copy_js_1 = __importStar(require("./modules/user/user.controller copy.js"));
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
@@ -48,6 +49,28 @@ app.get('/', (req, res) => {
     res.status(200).json({
         msg: "social media app"
     });
+});
+app.get("/hooks", async (req, res) => {
+    // const user = new userModel({
+    //   fullname: "yousef ahmed",
+    //   email: "youefah@gmail.com",
+    //   password: "yousef@123",
+    //   userName: "asdwadas",
+    //   phone:"01553512492"
+    // const user = await userModel.findById("")
+    // if (!user) {
+    //   throw new NotFoundException()
+    // }
+    // console.log({ user })
+    // await user.save()
+    const users = await user_model_js_1.userModel.aggregate([{
+            $match: {
+                email: {
+                    $exists: true
+                }
+            }
+        }]);
+    res.json({ mag: "Done" });
 });
 app.use(user_controller_copy_js_1.routes.base, user_controller_copy_js_1.default);
 app.use((err, req, res, next) => {

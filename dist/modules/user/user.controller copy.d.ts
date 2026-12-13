@@ -3,6 +3,7 @@ export declare const routes: {
     base: string;
     signup: string;
     login: string;
+    profile: string;
 };
 export default router;
 //# sourceMappingURL=user.controller%20copy.d.ts.map

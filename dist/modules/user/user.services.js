@@ -88,7 +88,7 @@ class UserService {
         }
         const isPasswordMatch = await (0, hash_js_1.compareHash)(password, user.password);
         if (!isPasswordMatch) {
-            throw new error_handle_js_1.BadRequestException("use your provider");
+            throw new error_handle_js_1.BadRequestException("use your  provider");
         }
         const jwtid = (0, nanoid_1.nanoid)();
         const accessToken = jsonwebtoken_1.default.sign({

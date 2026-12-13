@@ -1,4 +1,4 @@
-import { Types } from "mongoose";
+import { HydratedDocument, Types } from "mongoose";
 export declare enum GenderEnum {
     male = 0,
     female = 1
@@ -27,7 +27,9 @@ export interface IUser {
     userName?: string;
     confirmedAt: Date;
     blockedAt: Date;
+    deleteAt: Date;
     profileImage?: string;
     fullname: string;
 }
+export type HUser = HydratedDocument<IUser>;
 //# sourceMappingURL=user.types.d.ts.map
