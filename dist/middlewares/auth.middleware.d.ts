@@ -1,8 +1,14 @@
-import { NextFunction, Response } from "express";
-import { IRequest } from "../utils/errorhanding/types.js";
+import { NextFunction, Request, Response } from "express";
+import { HUser } from "../modules/user/user.types.js";
 export declare enum TokenEnum {
     access = "access",
     refresh = "refresh"
+}
+declare module "express-serve-static-core" {
+    interface Request {
+        user?: HUser;
+        jti?: string;
+    }
 }
 export declare const decodeToken: ({ authorization, tokenType, }: {
     authorization?: string | undefined;
@@ -17,5 +23,5 @@ export declare const decodeToken: ({ authorization, tokenType, }: {
     };
     jti: string;
 }>;
-export declare const auth: (req: IRequest, res: Response, next: NextFunction) => Promise<void>;
+export declare const auth: (req: Request, res: Response, next: NextFunction) => Promise<void>;
 //# sourceMappingURL=auth.middleware.d.ts.map

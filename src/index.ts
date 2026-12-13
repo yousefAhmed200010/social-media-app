@@ -44,6 +44,7 @@ app.get("/hooks", async (req, res) => {
 
 
 app.use(userRoutes.base, userRouter);
+app.use("/uploads", express.static("/uploads"))
 app.use((err: IError, req: Request, res: Response, next: NextFunction) => {
   const statusCode = err.statusCode || 500;
 

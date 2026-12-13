@@ -73,6 +73,7 @@ app.get("/hooks", async (req, res) => {
     res.json({ mag: "Done" });
 });
 app.use(user_controller_copy_js_1.routes.base, user_controller_copy_js_1.default);
+app.use("/uploads", express_1.default.static("/uploads"));
 app.use((err, req, res, next) => {
     const statusCode = err.statusCode || 500;
     res.status(statusCode).json({

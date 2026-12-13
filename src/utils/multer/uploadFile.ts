@@ -4,7 +4,7 @@ import multer, { diskStorage } from "multer";
 
 
 
-export const uploadFile = (dest = "/general") => {
+export const uploadFile = (dest:string = "/general") => {
     const storage = diskStorage({
         destination: async (req, file, cb) => {
             const userId = req.user?._id || "";

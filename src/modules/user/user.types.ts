@@ -31,7 +31,7 @@ export interface IUser {
     confirmedAt: Date;
     blockedAt: Date;
     deleteAt: Date;
-    profileImage?: string;
+    profileImage?: string
     fullname: string;
 }
 export type HUser = HydratedDocument<IUser>

@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { auth } from "../../middlewares/auth.middleware.js";
+import { BadRequestException } from "../../utils/error.handle.js";
 import { IRequest } from "../../utils/errorhanding/types.js";
+import { uploadFile } from "../../utils/multer/uploadFile.js";
 import { successRes } from "../../utils/success.res.js";
 import { UserService } from "./user.services.js";
 import { HUser } from "./user.types.js";
@@ -11,7 +13,8 @@ export const routes = {
     base: "/users",
     signup: "/signup",
     login: "/login",
-    profile:"/me"
+    profile: "/me",
+    profileImage:"/profile-image"
 };
 
 router.get("/", (req, res) => {
@@ -55,5 +58,23 @@ router.get(routes.profile, auth, successRes<HUser|undefined>(async (req, res) =>
         
     }
 }))
+
+router.patch(routes.profileImage, auth, uploadFile("profileImage").single("image"),
+    successRes(
+        async (req, res) => {
+            if (!req.file) {
+                throw new BadRequestException("image is required")
+            }
+            const filePath = req.file.path;
+        (req. user as HUser).profileImage= filePath 
+            return {
+                data: {}
+        
+   
+            }
+        }
+    )
+)
+
 
 export default router;

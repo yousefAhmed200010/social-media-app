@@ -1,17 +1,22 @@
-import { NextFunction, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } from "../config/config.js";
 import { redisClient } from "../DB/redis.connection.js";
 import { userModel } from "../DB/user.model.js";
+import { HUser } from "../modules/user/user.types.js";
 import { UnAuthorizedException } from "../utils/error.handle.js";
-import { IRequest } from "../utils/errorhanding/types.js";
 import { userSessionJwtIdKey } from "../utils/redis.services.js";
 
 export enum TokenEnum {
   access = "access",
   refresh = "refresh",
 }
-
+declare module "express-serve-static-core" {
+    interface Request {
+        user?: HUser
+        jti?: string
+    }
+}
 export const decodeToken = async ({
   authorization,
   tokenType = TokenEnum.access,
@@ -73,7 +78,7 @@ export const decodeToken = async ({
 
 };
 
-export const auth = async (req: IRequest, res: Response, next: NextFunction) => {
+export const auth = async (req: Request, res: Response, next: NextFunction) => {
     const { authorization } = req.headers
     const {jti,user } = await decodeToken({authorization})
     req.user = user
