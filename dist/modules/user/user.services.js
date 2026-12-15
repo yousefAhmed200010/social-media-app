@@ -18,11 +18,10 @@ const redis_services_js_1 = require("../../utils/redis.services.js");
 const hash_js_1 = require("../../utils/security/hash.js");
 const user_types_js_1 = require("./user.types.js");
 class UserService {
-    name = "ahmed";
+    name = "";
     userRepo = new user_repo_js_1.UserRepo();
     constructor() { }
     async signupService(data) {
-        console.log({ this: this });
         const isExist = await user_model_js_1.userModel.findOne({
             $or: [
                 { email: data.email },
@@ -88,7 +87,7 @@ class UserService {
         }
         const isPasswordMatch = await (0, hash_js_1.compareHash)(password, user.password);
         if (!isPasswordMatch) {
-            throw new error_handle_js_1.BadRequestException("use your  provider");
+            throw new error_handle_js_1.BadRequestException("use your  provider1");
         }
         const jwtid = (0, nanoid_1.nanoid)();
         const accessToken = jsonwebtoken_1.default.sign({

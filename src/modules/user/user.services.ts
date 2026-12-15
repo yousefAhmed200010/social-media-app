@@ -16,13 +16,12 @@ import type { loginData, signupData } from "./user.validation.js";
 
 
 export class UserService {
-  public name: string = "ahmed";
+  public name: string = "";
  private userRepo = new UserRepo();
 
   constructor() {}
 
   async signupService(data: signupData) {
-    console.log({ this: this });
 
     const isExist = await userModel.findOne({
       $or: [
@@ -104,7 +103,7 @@ export class UserService {
      }
     const isPasswordMatch = await compareHash(password, user.password )
     if (!isPasswordMatch) {
-        throw new BadRequestException("use your  provider")
+        throw new BadRequestException("use your  provider1")
     }
    
 
@@ -141,3 +140,4 @@ export class UserService {
 }
 
 }
+  
